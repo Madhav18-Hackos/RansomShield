@@ -1,0 +1,43 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Node / build output ---
+node_modules/
+dist/
+build/
+
+# --- Local environment / secrets ---
+.env
+.env.*
+
+# --- Runtime logs and transient simulator state (regenerated at runtime) ---
+backend/logs/*.log
+backend/logs/*.json
+backend/logs/*.jsonl
+
+# --- Disposable laboratory corpus (recreated by the safe simulator on demand) ---
+backend/test_environment/
+
+# --- OS cruft ---
+.DS_Store
+
+# --- Evaluation outputs ---
+# Kept tracked deliberately: the evaluation report and results are small (36 KB)
+# and serve as evidence for the review/viva.
+
+# --- Model artifact decision ---
+# backend/model/ransomware_rf.joblib and backend/data/synthetic_behavioral_dataset.csv
+# are deliberately NOT ignored. They are regenerated deterministically (seed 42) by
+# ml_model.ensure_model() if missing or sklearn-version-mismatched, so they are not
+# strictly required for a reproducible run, but they are small and keeping them
+# tracked makes the review demo deterministic and fully offline-capable.
